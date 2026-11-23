@@ -260,10 +260,10 @@ select.underline-input option {
 }
 
 .school-logo-badge {
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 6px 8px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -275,9 +275,10 @@ select.underline-input option {
 .school-logo-badge .school-logo-image {
     width: auto;
     height: auto;
-    max-height: 140px;
+    max-height: 150px;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
 }
 
 .portal-hero-text {
@@ -2043,15 +2044,17 @@ table.management-table tbody tr:last-child td {
     }
 
     .school-logo-badge {
-        width: 44px;
-        height: 44px;
-        padding: 6px;
-        border-radius: 10px;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
         margin: 0;
     }
 
     .school-logo-badge .school-logo-image {
-        max-height: 32px;
+        max-height: 40px;
     }
 
     .portal-hero-text {

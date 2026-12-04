@@ -2309,34 +2309,36 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. Staff
     const staffForm = document.querySelector("#add-staff form");
     if (staffForm) {
-        staffForm.addEventListener("submit", createStaffHandle);
+        if (!staffForm.hasAttribute("onsubmit")) {
+            staffForm.addEventListener("submit", createStaffHandle);
+        }
         fetchAllStaff();
     }
 
     // 2. Students
     const studentForm = document.querySelector("#add-student form");
-    if (studentForm) {
+    if (studentForm && !studentForm.hasAttribute("onsubmit")) {
         studentForm.addEventListener("submit", createStudentHandle);
-        fetchAllStudents();
     }
+    fetchAllStudents();
 
     // 3. Hostels
     const hostelForm = document.querySelector("#add-hostel form");
-    if (hostelForm) {
+    if (hostelForm && !hostelForm.hasAttribute("onsubmit")) {
         hostelForm.addEventListener("submit", createHostelHandle);
     }
     fetchAllHostels();
 
     // 4. Rooms
     const roomForm = document.querySelector("#add-room form");
-    if (roomForm) {
+    if (roomForm && !roomForm.hasAttribute("onsubmit")) {
         roomForm.addEventListener("submit", createRoomHandle);
     }
     fetchAllRooms();
 
     // 5. Beds
     const bedForm = document.querySelector("#add-bed form");
-    if (bedForm) {
+    if (bedForm && !bedForm.hasAttribute("onsubmit")) {
         bedForm.addEventListener("submit", createBedHandle);
     }
     fetchAllBeds();
@@ -2344,37 +2346,48 @@ document.addEventListener("DOMContentLoaded", function () {
     // 6. Allocations
     const allocForm = document.querySelector("#new-allocation form");
     if (allocForm) {
-        allocForm.addEventListener("submit", createAllocationHandle);
+        if (!allocForm.hasAttribute("onsubmit")) {
+            allocForm.addEventListener("submit", createAllocationHandle);
+        }
         fetchAllAllocations();
     }
 
     // 7. Checkouts
     const checkoutForm = document.querySelector("#log-checkout form");
     if (checkoutForm) {
-        checkoutForm.addEventListener("submit", createCheckoutHandle);
+        if (!checkoutForm.hasAttribute("onsubmit")) {
+            checkoutForm.addEventListener("submit", createCheckoutHandle);
+        }
         fetchAllCheckouts();
     }
 
-    // 8. Transfers
-    const transferForm = document.querySelector("#request-transfer form, form[action*='transfer'], .section-card form");
-    if (transferForm && window.location.pathname.includes("transfer")) {
+    // 8. Transfers (only bind on transfer pages or explicit transfer forms)
+    const isTransferPage = window.location.pathname.toLowerCase().includes("transfer");
+    const transferForm = isTransferPage
+        ? document.querySelector("#request-transfer form, form[action*='transfer'], .section-card form")
+        : document.querySelector("#request-transfer form, form[action*='transfer']");
+    if (transferForm && !transferForm.hasAttribute("onsubmit")) {
         transferForm.addEventListener("submit", createTransferHandle);
+    }
+    if (isTransferPage) {
         fetchAllTransfers();
-    } else if (transferForm) {
-        transferForm.addEventListener("submit", createTransferHandle);
     }
 
     // 9. Visitors
     const visitorForm = document.querySelector("#log-visitor form");
     if (visitorForm) {
-        visitorForm.addEventListener("submit", createVisitorHandle);
+        if (!visitorForm.hasAttribute("onsubmit")) {
+            visitorForm.addEventListener("submit", createVisitorHandle);
+        }
         fetchAllVisitors();
     }
 
     // 10. Payments
     const paymentForm = document.querySelector("#record-payment form");
     if (paymentForm) {
-        paymentForm.addEventListener("submit", createPaymentHandle);
+        if (!paymentForm.hasAttribute("onsubmit")) {
+            paymentForm.addEventListener("submit", createPaymentHandle);
+        }
         fetchAllPayments();
     }
 

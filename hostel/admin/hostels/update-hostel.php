@@ -3,11 +3,11 @@
 <?php
 // DECLERATION OF VARIABLE
 
-$hostelId = trim($_POST['hostelId']);
-$hostelName = trim($_POST['hostelName']);
-$gender = trim($_POST['gender']);
-$hostelCapacity = trim($_POST['hostelCapacity']);
-$statusId = trim($_POST['statusId']);
+$hostelId = trim($_POST['hostelId'] ?? '');
+$hostelName = trim($_POST['hostelName'] ?? '');
+$gender = trim($_POST['gender'] ?? '');
+$hostelCapacity = trim($_POST['hostelCapacity'] ?? '');
+$statusId = trim($_POST['statusId'] ?? '');
 
 if ($hostelId == '') {
     $response = [
@@ -17,7 +17,8 @@ if ($hostelId == '') {
     goto end;
 }
 
-$checkHostelQuery = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_id = '$hostelId'") or die(mysqli_error($conn));
+$safeHostelId = mysqli_real_escape_string($conn, $hostelId);
+$checkHostelQuery = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_id = '$safeHostelId'") or die(mysqli_error($conn));
 if (mysqli_num_rows($checkHostelQuery) == 0) {
     $response = [
         'success' => false,
@@ -58,7 +59,12 @@ if ($statusId == '') {
     goto end;
 }
 
-$hostelCheck = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_name = '$hostelName' AND hostel_id != '$hostelId'") or die(mysqli_error($conn));
+$safeHostelName = mysqli_real_escape_string($conn, $hostelName);
+$safeGender = mysqli_real_escape_string($conn, $gender);
+$safeHostelCapacity = mysqli_real_escape_string($conn, $hostelCapacity);
+$safeStatusId = mysqli_real_escape_string($conn, $statusId);
+
+$hostelCheck = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_name = '$safeHostelName' AND hostel_id != '$safeHostelId'") or die(mysqli_error($conn));
 if (mysqli_num_rows($hostelCheck) > 0) {
     $response = [
         'success' => false,
@@ -68,14 +74,14 @@ if (mysqli_num_rows($hostelCheck) > 0) {
 }
 
 mysqli_query($conn, "UPDATE `hostels_tab` SET 
-    `hostel_name` = '$hostelName',
-    `gender` = '$gender',
-    `hostel_capacity` = '$hostelCapacity',
-    `status_id` = '$statusId',
+    `hostel_name` = '$safeHostelName',
+    `gender` = '$safeGender',
+    `hostel_capacity` = '$safeHostelCapacity',
+    `status_id` = '$safeStatusId',
     `updated_at` = NOW()
-    WHERE `hostel_id` = '$hostelId'") or die(mysqli_error($conn));
+    WHERE `hostel_id` = '$safeHostelId'") or die(mysqli_error($conn));
 
-$fetchUpdated = mysqli_query($conn, "SELECT hostels_tab.*, status_tab.status_name FROM hostels_tab, status_tab WHERE hostels_tab.status_id = status_tab.status_id AND hostels_tab.hostel_id = '$hostelId'") or die(mysqli_error($conn));
+$fetchUpdated = mysqli_query($conn, "SELECT hostels_tab.*, COALESCE(status_tab.status_name, 'Active') AS status_name FROM hostels_tab LEFT JOIN status_tab ON hostels_tab.status_id = status_tab.status_id WHERE hostels_tab.hostel_id = '$safeHostelId'") or die(mysqli_error($conn));
 $hostelData = mysqli_fetch_assoc($fetchUpdated);
 
 $response = [

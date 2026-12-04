@@ -3,10 +3,10 @@
 <?php
 // DECLERATION OF VARIABLE
 
-$hostelName = trim($_POST['hostelName']);
-$gender = trim($_POST['gender']);
-$hostelCapacity = trim($_POST['hostelCapacity']);
-$statusId = trim($_POST['statusId']);
+$hostelName = trim($_POST['hostelName'] ?? '');
+$gender = trim($_POST['gender'] ?? '');
+$hostelCapacity = trim($_POST['hostelCapacity'] ?? '');
+$statusId = trim($_POST['statusId'] ?? '');
 
 if ($hostelName == '') {
     $response = [
@@ -40,7 +40,12 @@ if ($statusId == '') {
     goto end;
 }
 
-$hostelcheck = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_name = '$hostelName'") or die(mysqli_error($conn));
+$safeHostelName = mysqli_real_escape_string($conn, $hostelName);
+$safeGender = mysqli_real_escape_string($conn, $gender);
+$safeHostelCapacity = mysqli_real_escape_string($conn, $hostelCapacity);
+$safeStatusId = mysqli_real_escape_string($conn, $statusId);
+
+$hostelcheck = mysqli_query($conn, "SELECT * FROM hostels_tab WHERE hostel_name = '$safeHostelName'") or die(mysqli_error($conn));
 if (mysqli_num_rows($hostelcheck) > 0) {
     $response = [
         "success" => false,
@@ -53,9 +58,9 @@ $hostelId = 'HOSTEL' . date("Ymdhis");
 
 mysqli_query($conn, "INSERT INTO `hostels_tab`
     (`hostel_id`, `hostel_name`, `gender`, `hostel_capacity`, `status_id`, `created_at`, `updated_at`) VALUES
-    ('$hostelId', '$hostelName', '$gender', '$hostelCapacity', '$statusId', NOW(), NOW())") or die(mysqli_error($conn));
+    ('$hostelId', '$safeHostelName', '$safeGender', '$safeHostelCapacity', '$safeStatusId', NOW(), NOW())") or die(mysqli_error($conn));
 
-$createHostelQuery = mysqli_query($conn, "SELECT hostels_tab.*, status_tab.status_name FROM hostels_tab, status_tab WHERE hostels_tab.status_id = status_tab.status_id AND hostels_tab.hostel_id = '$hostelId'") or die(mysqli_error($conn));
+$createHostelQuery = mysqli_query($conn, "SELECT hostels_tab.*, COALESCE(status_tab.status_name, 'Active') AS status_name FROM hostels_tab LEFT JOIN status_tab ON hostels_tab.status_id = status_tab.status_id WHERE hostels_tab.hostel_id = '$hostelId'") or die(mysqli_error($conn));
 $hostelData = mysqli_fetch_assoc($createHostelQuery);
 
 $response = [

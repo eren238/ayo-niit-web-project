@@ -474,7 +474,8 @@ async function createStudentHandle(event) {
     const level = document.getElementById("level")?.value;
     const phoneNumber = document.getElementById("phoneNumber")?.value.trim();
     const emailAddress = document.getElementById("emailAddress")?.value.trim();
-    const password = document.getElementById("password")?.value;
+    const passwordEl = document.getElementById("password");
+    const password = passwordEl ? passwordEl.value : "";
     const statusId = document.getElementById("statusId")?.value || "1";
 
     if (!firstName || !lastName) { alertModal(false, "NAME IS REQUIRED"); return; }
@@ -483,7 +484,7 @@ async function createStudentHandle(event) {
     if (!level) { alertModal(false, "LEVEL IS REQUIRED"); return; }
     if (!phoneNumber) { alertModal(false, "PHONE NUMBER IS REQUIRED"); return; }
     if (!emailAddress) { alertModal(false, "EMAIL ADDRESS IS REQUIRED"); return; }
-    if (!password || password.length < 6) { alertModal(false, "PASSWORD MUST BE AT LEAST 6 CHARACTERS"); return; }
+    if (passwordEl && (!password || password.length < 6)) { alertModal(false, "PASSWORD MUST BE AT LEAST 6 CHARACTERS"); return; }
 
     const submitBtn = document.querySelector("#add-student button[type='submit']");
     const origText = submitBtn ? submitBtn.innerHTML : "Save";
@@ -497,7 +498,7 @@ async function createStudentHandle(event) {
     formData.append("level", level);
     formData.append("phoneNumber", phoneNumber);
     formData.append("emailAddress", emailAddress);
-    formData.append("password", password);
+    if (passwordEl) formData.append("password", password);
     formData.append("statusId", statusId);
 
     try {

@@ -126,6 +126,10 @@
                 </div>
 
                 <div class="topbar-right">
+                    <a href="#add-student" class="btn-primary">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>Register Student</span>
+                    </a>
 
                     <div class="user-profile-badge">
                         <div class="user-avatar-circle">AU</div>
@@ -239,6 +243,79 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+                <div class="section-card" id="add-student">
+                    <div>
+                        <h3 class="section-card-title">Register New Student</h3>
+                        <p class="section-card-desc">Enter resident details matching the institutional database record</p>
+                    </div>
+
+                    <form action="#" method="POST" id="addStudentForm" onsubmit="createStudentHandle(event)">
+                        <div class="form-grid-2col">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="firstName">First Name *</label>
+                                <input type="text" class="form-input-custom" name="firstName" id="firstName" placeholder="e.g. Ayomide" required>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="lastName">Last Name *</label>
+                                <input type="text" class="form-input-custom" name="lastName" id="lastName" placeholder="e.g. Posikay" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3col" style="margin-top: 14px;">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="gender">Gender *</label>
+                                <select class="form-select-custom" name="gender" id="gender" required>
+                                    <option value="" disabled selected>Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="department">Department *</label>
+                                <input type="text" class="form-input-custom" name="department" id="department" placeholder="e.g. Computer Science" required>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="level">Level *</label>
+                                <select class="form-select-custom" name="level" id="level" required>
+                                    <option value="ND 1">ND 1</option>
+                                    <option value="ND 2">ND 2</option>
+                                    <option value="HND 1" selected>HND 1</option>
+                                    <option value="HND 2">HND 2</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3col" style="margin-top: 14px;">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="phoneNumber">Phone Number *</label>
+                                <input type="tel" class="form-input-custom" name="phoneNumber" id="phoneNumber" placeholder="e.g. 09050121142" required>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="emailAddress">Email Address *</label>
+                                <input type="email" class="form-input-custom" name="emailAddress" id="emailAddress" placeholder="e.g. student@schoolhostel.com" required>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label class="form-label-custom" for="statusId">Account Status *</label>
+                                <select class="form-select-custom" name="statusId" id="statusId" required>
+                                    <option value="1" selected>Active</option>
+                                    <option value="2">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                            <button type="reset" class="btn-secondary">Reset Form</button>
+                            <button type="submit" class="btn-primary">
+                                <i class="bi bi-check2"></i> Register Student
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </main>

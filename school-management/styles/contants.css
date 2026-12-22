@@ -1,0 +1,64 @@
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: body-font;
+}
+
+:root {
+    --primary-color:#D99727 ;
+    --secondary-color:#122D4A ;
+    --white-color: #fff;
+    --semiblack-color: #444;
+    --gray-color: #2B1D1D;
+    --light-gray-color: #A2AAB9;
+    --font-color: #4a4a68;
+    --input-bg-color: #F5F5F4;
+    --black-color: #252424;
+    --dark-text: #111827;
+    --danger-color: #CA3519;
+    --primary-light: rgba(244, 160, 70, 0.08);
+    --footer-bg-color: #eff2f5;
+    --gray-light: #F8F8F8 ;
+    --bg-light: #f8fafc;
+    --border-light: #e2e8f0;
+    --text-dark: #6c757d;
+    --text-muted: #64748b;
+    --blue-color: #f4a046;
+    --teal-color: #00d2b1;
+}
+
+@font-face {
+    font-family: title-font;
+    src: url(Poppins/Poppins-Bold.ttf);
+}
+
+@font-face {
+    font-family: sub-title-font;
+    src: url(Poppins/Poppins-Medium.ttf);
+}
+
+@font-face {
+    font-family: body-font;
+    src: url(Poppins/Poppins-Regular.ttf);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: title-font;
+    margin: 0px;
+    padding: 0px;
+}
+
+p {
+    margin: 0px;
+    padding: 0px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}

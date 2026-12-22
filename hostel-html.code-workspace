@@ -3,5 +3,8 @@
 		{
 			"path": "hostel-html"
 		}
-	]
+	],
+	"settings": {
+		"liveServer.settings.port": 5503
+	}
 }
